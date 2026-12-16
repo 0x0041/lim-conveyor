@@ -1,0 +1,9 @@
+name: lim-conveyor
+label: Delegation Discipline
+kind: standalone
+version: "0.1.0"
+description: "Delegation discipline: a delegate_task call that dispatches children (spawn or continue) goes through only when its text names a board card (t_ + 8 hex) whose status is ready, running or todo; otherwise the call is blocked with a message that lists the ids found and what to do first. Control actions (list, steer, stop) and sessions of dispatcher-owned kanban workers are exempt. No settings file and no environment variable of its own - the rule's constants live in the code; the plugin is hook-only and registers no tools."
+author: "lim-conveyor contributors"
+license: MIT
+provides_hooks:
+  - pre_tool_call
