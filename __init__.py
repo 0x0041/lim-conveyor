@@ -10,7 +10,7 @@ Hook contract (Hermes sources at the time of writing; line numbers may drift):
 so tests redirect the journal without any environment variable. :func:`_pre_tool_call` is the
 registered hook and calls ``check`` with the production default — the board root.
 
-Failure policy (the owner's decision): only a healthy check enforces the rule. A board DB that cannot
+Failure policy: only a healthy check enforces the rule. A board DB that cannot
 be read is reported and the other DBs are still checked; a call that names no active card while
 some DB stayed unread is passed as ``PASS_ERROR`` with the first error in the journal. Any other
 error inside the hook — a bug — is logged (``ERROR`` line in the journal and the Python log) and

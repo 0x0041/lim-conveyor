@@ -87,7 +87,7 @@ board DBs. Changing a constant means editing the code — by design (see below).
 The repository is a Hermes plugin directory, so it installs from GitHub:
 
 ```bash
-hermes plugins install 0x0041/lim-conveyor          # <owner> is the GitHub account that hosts the repository
+hermes plugins install 0x0041/lim-conveyor
 hermes plugins enable lim-conveyor             # the install prompt "Enable now?" defaults to no
 ```
 
@@ -99,9 +99,14 @@ mid-run keeps its already-wired hook until the gateway restarts.
 The plugin registers one hook, `pre_tool_call`, and no tools. It needs only the Python standard
 library (sqlite3) and the Hermes kanban board — nothing else.
 
-The skill in `skills/task-conveyor/SKILL.md` describes the board workflow the hook enforces. The
-plugin itself registers no skill (unchanged); to use it as a standalone skill, copy
-`skills/task-conveyor/` into `<Hermes home>/skills/productivity/task-conveyor/`.
+The repository ships one skill, `skills/task-conveyor/`: the board workflow the hook enforces. The
+plugin does not register it, and Hermes does not pick up a `skills/` folder of a plugin that has a
+`plugin.yaml`, so copy it into the skills directory, and again after a plugin update:
+
+```bash
+mkdir -p "$HERMES_HOME/skills/productivity"
+cp -R <plugin directory>/skills/task-conveyor "$HERMES_HOME/skills/productivity/"
+```
 
 ## Test table (`tests/test_policy.py`, stdlib `unittest`)
 
